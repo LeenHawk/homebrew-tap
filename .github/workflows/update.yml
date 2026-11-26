@@ -1,0 +1,74 @@
+name: Update
+
+on:
+  schedule:
+    - cron: '40 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable GPROXY version to render (default: the latest release)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.render.outputs.changed }}
+      version: ${{ steps.render.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          version="$(python3 -I scripts/update.py $VERSION)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.render.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rendered
+          path: |
+            Formula/
+            Casks/
+          retention-days: 3
+
+  test:
+    needs: render
+    if: needs.render.outputs.changed == 'true'
+    uses: ./.github/workflows/test.yml
+    with:
+      artifact: rendered
+
+  commit:
+    needs: [render, test]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rendered
+      - env:
+          VERSION: ${{ needs.render.outputs.version }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Formula Casks
+          git commit -m "gproxy $VERSION"
+          git push
