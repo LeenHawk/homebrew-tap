@@ -45,10 +45,14 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
           brew trust leenhawk/tap
       - name: Style
+        timeout-minutes: 10
         run: brew style leenhawk/tap
       - name: Audit formulae
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
         run: brew audit --strict --online --formula leenhawk/tap/gproxy leenhawk/tap/gproxy-headless
       - name: Install and test the formulae
+        timeout-minutes: 10
         run: |
           for formula in gproxy gproxy-headless; do
             brew install "leenhawk/tap/$formula"
@@ -59,6 +63,7 @@ jobs:
           done
       - name: Run the service
         if: runner.os == 'macOS'
+        timeout-minutes: 10
         run: |
           brew install leenhawk/tap/gproxy
           brew services start gproxy
@@ -72,6 +77,7 @@ jobs:
           brew uninstall gproxy
       - name: Audit, install and open the cask
         if: runner.os == 'macOS'
+        timeout-minutes: 10
         run: |
           brew audit --strict --online --cask leenhawk/tap/gproxy-desktop
           brew install --cask leenhawk/tap/gproxy-desktop
