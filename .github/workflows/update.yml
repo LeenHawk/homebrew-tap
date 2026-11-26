@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Stable GPROXY version to render (default: the latest release)
+        description: 'Stable GPROXY version to render, the latest release when empty'
         type: string
         default: ''
 
