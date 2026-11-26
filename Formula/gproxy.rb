@@ -2,7 +2,6 @@
 class Gproxy < Formula
   desc "LLM gateway in front of many providers, with the web console"
   homepage "https://gproxy.leenhawk.com/"
-  version "4.3.0"
   license "AGPL-3.0-or-later"
 
   livecheck do

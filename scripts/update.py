@@ -53,7 +53,6 @@ def formula(name: str, prefix: str, desc: str, conflict: str, version: str, sums
 class {class_name} < Formula
   desc "{desc}"
   homepage "https://gproxy.leenhawk.com/"
-  version "{version}"
   license "AGPL-3.0-or-later"
 
   livecheck do
