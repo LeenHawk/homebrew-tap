@@ -57,7 +57,7 @@ class {class_name} < Formula
   license "AGPL-3.0-or-later"
 
   livecheck do
-    url "https://github.com/{REPO}"
+    url :stable
     strategy :github_latest
   end
 
@@ -144,9 +144,8 @@ cask "gproxy-desktop" do
 
   # The app is ad-hoc signed and not notarized, so Gatekeeper refuses to open
   # it while the download's quarantine attribute is set.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{{appdir}}/GPROXY.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{{{appdir}}}}/GPROXY.app"]
   end
 
   zap trash: [
