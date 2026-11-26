@@ -42,7 +42,7 @@ jobs:
           taps="$(brew --repository)/Library/Taps/leenhawk"
           mkdir -p "$taps"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
-          brew tap
+          brew trust leenhawk/tap
       - name: Style
         run: brew style leenhawk/tap
       - name: Audit formulae

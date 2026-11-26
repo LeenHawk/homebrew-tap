@@ -1,11 +1,14 @@
 # Homebrew tap for GPROXY
 
 ```sh
-brew tap leenhawk/tap
-brew install gproxy                    # CLI with the web console
-brew install gproxy-headless           # CLI without the web console
-brew install --cask gproxy-desktop     # desktop application, macOS only
+brew install leenhawk/tap/gproxy                   # CLI with the web console
+brew install leenhawk/tap/gproxy-headless          # CLI without the web console
+brew install --cask leenhawk/tap/gproxy-desktop    # desktop application, macOS only
 ```
+
+Installing by the full name taps this repository and trusts only that formula
+or cask, as Homebrew 6 requires for taps outside Homebrew. To use short names,
+run `brew tap leenhawk/tap` and `brew trust leenhawk/tap` first.
 
 The formulae install the prebuilt release binaries for macOS and Linux, on
 x86_64 and arm64. `gproxy` and `gproxy-headless` both install a `gproxy`

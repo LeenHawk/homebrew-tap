@@ -5,6 +5,11 @@ class Gproxy < Formula
   version "4.3.0"
   license "AGPL-3.0-or-later"
 
+  livecheck do
+    url "https://github.com/LeenHawk/gproxy"
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.0/gproxy-macos-aarch64.zip"
@@ -27,11 +32,6 @@ class Gproxy < Formula
     end
   end
 
-  livecheck do
-    url "https://github.com/LeenHawk/gproxy"
-    strategy :github_latest
-  end
-
   conflicts_with "gproxy-headless", because: "both install a `gproxy` binary"
 
   def install
@@ -39,10 +39,6 @@ class Gproxy < Formula
     generate_completions_from_executable(bin/"gproxy", "completions")
     man1.mkpath
     system bin/"gproxy", "man", "--out-dir", man1
-  end
-
-  def post_install
-    (var/"gproxy").mkpath
   end
 
   def caveats

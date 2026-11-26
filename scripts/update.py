@@ -56,6 +56,11 @@ class {class_name} < Formula
   version "{version}"
   license "AGPL-3.0-or-later"
 
+  livecheck do
+    url "https://github.com/{REPO}"
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
 {block("macos", "aarch64")}
@@ -74,11 +79,6 @@ class {class_name} < Formula
     end
   end
 
-  livecheck do
-    url "https://github.com/{REPO}"
-    strategy :github_latest
-  end
-
   conflicts_with "{conflict}", because: "both install a `gproxy` binary"
 
   def install
@@ -86,10 +86,6 @@ class {class_name} < Formula
     generate_completions_from_executable(bin/"gproxy", "completions")
     man1.mkpath
     system bin/"gproxy", "man", "--out-dir", man1
-  end
-
-  def post_install
-    (var/"gproxy").mkpath
   end
 
   def caveats
@@ -141,6 +137,8 @@ cask "gproxy-desktop" do
     url :url
     strategy :github_latest
   end
+
+  depends_on :macos
 
   app "GPROXY.app"
 

@@ -16,6 +16,8 @@ cask "gproxy-desktop" do
     strategy :github_latest
   end
 
+  depends_on :macos
+
   app "GPROXY.app"
 
   # The app is ad-hoc signed and not notarized, so Gatekeeper refuses to open

@@ -30,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          version="$(python3 -I scripts/update.py $VERSION)"
+          version="$(python3 -I scripts/update.py ${VERSION:+"$VERSION"})"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if git diff --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
