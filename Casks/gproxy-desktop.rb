@@ -2,9 +2,9 @@
 cask "gproxy-desktop" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "4.3.2"
-  sha256 arm:   "309ba385e7f172f70a92e647f25bb71ac00e77f5854b49a452caee4e4805ce37",
-         intel: "9244fd47acb9233707dbb050dcda0d823752562560efbc5d3b539bd6af59a0a7"
+  version "4.3.3"
+  sha256 arm:   "71c48e8a6521a09c3f8ff4043682efb3b446d45496b9b559dfe2d6f9961e2290",
+         intel: "331d17aeccd952fe8da6f0d261bbb370d1491d5b1081495bfc741873800af382"
 
   url "https://github.com/LeenHawk/gproxy/releases/download/v#{version}/gproxy-tauri-macos-#{arch}.zip"
   name "GPROXY"

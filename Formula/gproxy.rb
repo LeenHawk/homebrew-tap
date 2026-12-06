@@ -11,23 +11,23 @@ class Gproxy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.2/gproxy-macos-aarch64.zip"
-      sha256 "bc31b0bd5f7e6cb430eef18d34ebce2149d0bcaaf7fc8790b979caeee96a3eb1"
+      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.3/gproxy-macos-aarch64.zip"
+      sha256 "d9dd8ab0beeb7a94c56a70362bdee01fc5897e5cef94deffc37e2b8044fa3bae"
     end
     on_intel do
-      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.2/gproxy-macos-x86_64.zip"
-      sha256 "214826507e924133de9fe2adc453f9ca32989d5865c80517c3b6e02643fcc42c"
+      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.3/gproxy-macos-x86_64.zip"
+      sha256 "f24a9d6dd8c4c49aeaac7436b8068136ebd8bd679864ce63c4eab541da7046f7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.2/gproxy-linux-aarch64.zip"
-      sha256 "507cd6bc8a006882a7dd85b10770d32528541946fb4cac31d79903756127c37b"
+      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.3/gproxy-linux-aarch64.zip"
+      sha256 "7a3d467da7300425580fee5c0017b73e39918f62d7a56032b80c38d4b4cdffbd"
     end
     on_intel do
-      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.2/gproxy-linux-x86_64.zip"
-      sha256 "4d4ca471d53b5dddde1007f1a17da96d916f6e7bb2fec6f402f619348d51591d"
+      url "https://github.com/LeenHawk/gproxy/releases/download/v4.3.3/gproxy-linux-x86_64.zip"
+      sha256 "7de9761527787fed904b3c2b9efc6089f568062cf78cc8a88b2b262b996a93f9"
     end
   end
 
